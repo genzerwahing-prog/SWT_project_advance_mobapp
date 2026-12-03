@@ -1,4 +1,4 @@
-namespace Models.AuthenticationModel;
+namespace Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 public partial class AuthenticationModel : ObservableObject

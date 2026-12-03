@@ -1,6 +1,6 @@
 
 using Supabase;
-namespace Repositories.AuthenticationRepository;
+namespace Repositories;
 public class AuthenticationRepository
 {
     

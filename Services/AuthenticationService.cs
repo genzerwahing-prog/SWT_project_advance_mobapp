@@ -1,4 +1,4 @@
-namespace Services.AuthenticationService;
+namespace Services;
 
 public class AuthenticationService
 {
