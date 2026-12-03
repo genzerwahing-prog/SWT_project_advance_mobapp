@@ -1,4 +1,4 @@
-namespace ViewModels.AuthenticationViewModel;
+namespace ViewModels;
 
 using Services.AuthenticationService;
 
