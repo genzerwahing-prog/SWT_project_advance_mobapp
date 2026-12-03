@@ -1,6 +1,6 @@
 namespace ViewModels;
 
-using Services.AuthenticationService;
+using Services;
 
 public class AuthenticationViewModel
 {
