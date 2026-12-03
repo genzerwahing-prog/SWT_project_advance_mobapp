@@ -1,4 +1,4 @@
-﻿namespace SWT_project_advance_mobapp
+﻿namespace SWT_project_advance_mobapp.Views
 {
     public partial class MainPage : ContentPage
     {
