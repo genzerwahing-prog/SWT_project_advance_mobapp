@@ -4,17 +4,17 @@ namespace Services;
 
 public class SupabaseClientProvider
 {
-    private readonly string _url;
-    private readonly string _key;
+    private readonly string? _url;
+    private readonly string? _key;
 
     private readonly SemaphoreSlim _lock = new(1, 1);
 
     private Task<Client>? _initializationTask;
 
-    public SupabaseClientProvider(string url, string key)
+    public SupabaseClientProvider()
     {
-        _url = url;
-        _key = key;
+        _url = Environment.GetEnvironmentVariable("SUPABASE_URL");
+        _key = Environment.GetEnvironmentVariable("SUPABASE_KEY");
     }
 
     public async Task<Client> GetClientAsync()
