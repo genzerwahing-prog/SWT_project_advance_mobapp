@@ -3,26 +3,35 @@ using Supabase;
 using Services;
 using Models;
 namespace Repositories;
+
+//tas ang purpose ani bai kay userprofileee... so for the meantime pwede ra dili sa tani gamiton kay.. login2 raman ta
 public class AccountRepository
 {
-    private readonly SupabaseClientProvider _supabaseClientProvider = SupabaseClientProvider.Instance;
+    private readonly SupabaseClientProvider _supabaseClientProvider;
     public AccountRepository()
     {
-        
+        _supabaseClientProvider = SupabaseClientProvider.Instance;
     }
 
     //CRUD functions
-    public async Task AddAccountAsync(AccountModel account)
-    {
-        var newAccount = new AccountModel
-        {
-            Username = account.Username,
-            Password = account.Password,
-            Email = account.Email
-        };    
 
-        await _supabaseClientProvider.client.From<AccountModel>().Insert(newAccount);    
+    //Pasabot ani.. is mag create siya table sa supabase
+    public async Task<AccountModel?> AddAccountAsync(AccountModel account)
+    {
+       var client = await _supabaseClientProvider.GetClientAsync();
+        var response = await client.From<AccountModel>().Insert(account);
+
+        return response.Models.FirstOrDefault();
     }
+
+    public async Task<AccountModel?> GetAccountByUsernameAsync(string username)
+    {
+        var client = await _supabaseClientProvider.GetClientAsync();
+        var response = await client.From<AccountModel>().Where(acc => acc.Username == username).Get();
+
+        return response.Models.FirstOrDefault();
+    }
+    
 
     
 
